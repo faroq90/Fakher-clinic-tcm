@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فاخر — طب سنتی چینی (TCM)</title>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --text: #1F2421;
+      --muted: #5A645E;
+      --accent: #2E6F4E;
+      --accent-soft: #E9F2EC;
+      --border: #DCE5DF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(46, 111, 78, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 18px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.7rem; color: var(--accent); }
+    .hero p { margin: 0 0 16px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: var(--accent-soft); color: var(--accent); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.25rem; color: var(--accent); }
+    .services-list {
+      margin: 0;
+      padding-inline-start: 20px;
+    }
+    .services-list li { margin-bottom: 10px; }
+    .services-list li strong { display: block; font-size: 1.02rem; }
+    .services-list li span { color: var(--muted); font-size: 0.94rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+    }
+    .status {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      min-height: 1.3em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="lang-bar" id="langBar" aria-label="Language switcher"></nav>
+
+    <header class="hero">
+      <h1 id="brandTitle"></h1>
+      <p id="brandSubtitle"></p>
+      <div class="actions">
+        <a class="btn btn-primary" id="callBtn" href="tel:07704011413"></a>
+        <a class="btn btn-ghost" id="waBtn" href="https://wa.me/9647704011413" target="_blank" rel="noopener noreferrer"></a>
+        <button class="btn btn-ghost" type="button" id="copyBtn"></button>
+      </div>
+      <div class="status" id="copyStatus"></div>
+    </header>
+
+    <section class="card">
+      <h2 id="servicesTitle"></h2>
+      <ol class="services-list" id="servicesList"></ol>
+    </section>
+
+    <section class="card">
+      <h2 id="bookingTitle"></h2>
+      <form class="form-grid" id="bookingForm">
+        <input type="text" id="clientName" required />
+        <select id="serviceSelect"></select>
+        <input type="text" id="preferredTime" />
+        <textarea id="notes" rows="3"></textarea>
+        <button class="btn btn-primary" type="submit" id="submitBtn"></button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const PHONE_DISPLAY = "07704011413";
+    const WA_NUMBER = "9647704011413";
+
+    const LANGS = [
+      { code: "ckb", label: "کوردی", dir: "rtl" },
+      { code: "ar",  label: "العربية", dir: "rtl" },
+      { code: "fa",  label: "فارسی", dir: "rtl" },
+      { code: "hi",  label: "हिन्दी", dir: "ltr" },
+      { code: "en",  label: "English", dir: "ltr" },
+      { code: "tkm", label: "تورکمانی", dir: "rtl" },
+      { code: "tr",  label: "Türkçe", dir: "ltr" }
+    ];
+
+    const CONTENT = {
+      ckb: {
+        title: "ناوەندی فاخر — پزیشکیی نەریتیی چینی (TCM)",
+        subtitle: "پێشینە لەگەڵ مەساجی چارەسەری، یارمەتیدان بۆ کردنەوەی گیرانی دەمارەکان بە مەساج، حەجامەت/بادکش و گیای دەرمانی، و لە کۆتاییدا دەرزی ئاژنین (طب سوزنی) وەک بەشی تەواوکەر.",
+        call: `پەیوەندی ڕاستەوخۆ: ${PHONE_DISPLAY}`,
+        wa: "واتساپ",
+        copy: "کۆپی ژمارە",
+        copied: "ژمارەی 07704011413 کۆپی کرا.",
+        servicesTitle: "ڕیزبەندیی خزمەتگوزارییەکان",
+        services: [
+          ["مەساجی چارەسەری (ئەولەویەت)", "باشترکردنی سووڕی خوێن و کەمکردنەوەی گرژیی ماسولکەکان."],
+          ["یارمەتیدان بۆ کردنەوەی گیرانی خوێنبەرەکان بە مەساج و بادکش", "تێکەڵەی مەساجی تایبەت، بادکش و گیای دەرمانی بەپێی هەڵسەنگاندن."],
+          ["گیای دەرمانی چینی (TCM)", "پشتگیریی سروشتی هاوتەریب لەگەڵ چارەسەر."],
+          ["دەرزی ئاژنین (بەشی تەواوکەر)", "لە کۆتایی پێڕست وەک ڕێگەی تەواوکەر."]
+        ],
+        bookingTitle: "فۆرمی داواکردنی نۆبەت",
+        namePh: "ناوی تەواو",
+        timePh: "کاتی گونجاو (بۆ نموونە: سبەی ١٧:٠٠)",
+        notesPh: "تێبینی یان نیشانەکان",
+        submit: "ناردنی نۆبەت لە واتساپ",
+        msgHead: "ناوەندی فاخر (TCM)",
+        msgName: "ناو", msgService: "خزمەتگوزاری", msgTime: "کات", msgNotes: "تێبینی"
+      },
+      ar: {
+        title: "مركز فاخر — الطب الصيني التقليدي (TCM)",
+        subtitle: "الأولوية للتدليك العلاجي والمساعدة في تخفيف الانسدادات الوعائية بالتدليك والحجامة/الكؤوس والأعشاب الطبية، والوخز بالإبر كقسم مكمّل في نهاية القائمة.",
+        call: `اتصال مباشر: ${PHONE_DISPLAY}`,
+        wa: "واتساب",
+        copy: "نسخ الرقم",
+        copied: "تم نسخ الرقم 07704011413.",
+        servicesTitle: "ترتيب الخدمات",
+        services: [
+          ["التدليك العلاجي (أولوية)", "تحسين الجريان وتخفيف الشد العضلي."],
+          ["المساعدة في تخفيف الانسدادات الوعائية بالتدليك والكؤوس", "جلسات داعمة تجمع بين التدليك والكؤوس والأعشاب الطبية."],
+          ["الأعشاب الطبية الصينية", "دعم عشبي متوازن ضمن نهج TCM."],
+          ["الوخز بالإبر (قسم مكمّل)", "يأتي في نهاية القائمة كإجراء مكمّل."]
+        ],
+        bookingTitle: "نموذج حجز موعد",
+        namePh: "الاسم الكامل",
+        timePh: "الوقت المناسب (مثال: غداً 17:00)",
+        notesPh: "ملاحظات أو أعراض",
+        submit: "إرسال الحجز عبر واتساب",
+        msgHead: "مركز فاخر (TCM)",
+        msgName: "الاسم", msgService: "الخدمة", msgTime: "الوقت", msgNotes: "ملاحظات"
+      },
+      fa: {
+        title: "مرکز فاخر — طب سنتی چینی (TCM)",
+        subtitle: "اولویت با ماساژ درمانی و کمک به رفع گرفتگی‌های عروقی با ماساژ، بادکش و گیاهان دارویی؛ طب سوزنی به‌عنوان بخش مکمل در انتهای فهرست.",
+        call: `تماس مستقیم: ${PHONE_DISPLAY}`,
+        wa: "واتساپ",
+        copy: "کپی شماره",
+        copied: "شماره 07704011413 کپی شد.",
+        servicesTitle: "ترتیب خدمات",
+        services: [
+          ["ماساژ درمانی (اولویت اول)", "بهبود گردش خون و کاهش گرفتگی عضلات."],
+          ["کمک به رفع گرفتگی‌های عروقی با ماساژ و بادکش", "ترکیب ماساژ تخصصی، بادکش و گیاهان دارویی."],
+          ["گیاهان دارویی چینی", "پشتیبانی گیاهی هماهنگ با رویکرد TCM."],
+          ["طب سوزنی (بخش مکمل)", "در انتهای فهرست خدمات به‌عنوان مکمل."]
+        ],
+        bookingTitle: "فرم نوبت‌دهی",
+        namePh: "نام و نام خانوادگی",
+        timePh: "زمان پیشنهادی (مثلاً: فردا ۱۷:۰۰)",
+        notesPh: "توضیحات یا علائم",
+        submit: "ارسال نوبت در واتساپ",
+        msgHead: "مرکز فاخر (TCM)",
+        msgName: "نام", msgService: "خدمت", msgTime: "زمان", msgNotes: "توضیحات"
+      },
+      hi: {
+        title: "फ़ाख़र सेंटर — पारंपरिक चीनी चिकित्सा (TCM)",
+        subtitle: "चिकित्सीय मालिश को प्राथमिकता, मालिश, कपिंग और हर्बल दवाओं से संवहनी अवरोध में सहायता, और सूची के अंत में पूरक रूप से एक्यूपंक्चर।",
+        call: `सीधा कॉल: ${PHONE_DISPLAY}`,
+        wa: "व्हाट्सएप",
+        copy: "नंबर कॉपी करें",
+        copied: "07704011413 कॉपी हो गया।",
+        servicesTitle: "सेवाओं का क्रम",
+        services: [
+          ["चिकित्सीय मालिश (प्राथमिकता)", "रक्त प्रवाह और मांसपेशियों के तनाव में सहायक।"],
+          ["मालिश और कपिंग से संवहनी अवरोध में सहायता", "मालिश, कपिंग और हर्बल उपायों का संयोजन।"],
+          ["चीनी हर्बल औषधि", "TCM दृष्टिकोण के अनुसार पूरक हर्बल सहायता।"],
+          ["एक्यूपंक्चर (पूरक भाग)", "सूची के अंत में पूरक सेवा के रूप में।"]
+        ],
+        bookingTitle: "अपॉइंटमेंट फ़ॉर्म",
+        namePh: "पूरा नाम",
+        timePh: "पसंदीदा समय (जैसे: कल 17:00)",
+        notesPh: "नोट्स या लक्षण",
+        submit: "व्हाट्सएप पर भेजें",
+        msgHead: "फ़ाख़र (TCM)",
+        msgName: "नाम", msgService: "सेवा", msgTime: "समय", msgNotes: "नोट्स"
+      },
+      en: {
+        title: "Fakher Center — Traditional Chinese Medicine (TCM)",
+        subtitle: "Prioritizing therapeutic massage, supporting vascular congestion relief with massage, cupping, and herbal medicine, with acupuncture as a complementary section at the end.",
+        call: `Direct Call: ${PHONE_DISPLAY}`,
+        wa: "WhatsApp",
+        copy: "Copy Number",
+        copied: "Copied 07704011413.",
+        servicesTitle: "Services Order",
+        services: [
+          ["Therapeutic Massage (Priority)", "Circulation support and muscle tension relief."],
+          ["Vascular Congestion Support (Massage & Cupping)", "Targeted massage, cupping, and herbal care."],
+          ["Chinese Herbal Medicine", "Herbal support aligned with TCM principles."],
+          ["Acupuncture (Complementary)", "Placed at the end of the list as a complementary option."]
+        ],
+        bookingTitle: "Appointment Request",
+        namePh: "Full name",
+        timePh: "Preferred time (e.g. tomorrow 17:00)",
+        notesPh: "Notes or symptoms",
+        submit: "Send via WhatsApp",
+        msgHead: "Fakher (TCM)",
+        msgName: "Name", msgService: "Service", msgTime: "Time", msgNotes: "Notes"
+      },
+      tkm: {
+        title: "فاخر مەرکەزی — چین دۆدۆرما طیببی (TCM)",
+        subtitle: "ئۆنجەلیک ماساژ درمانی‌دە، ماساژ، بادکش و دۆدۆرما ئۆتلەری‌لە دامار توتولماسینا کۆمەک، سۆنرا دا ئۆچلۆ ئینە (طب سوزنی) تاماملایجی کیمی.",
+        call: `تورباغلانتی: ${PHONE_DISPLAY}`,
+        wa: "واتساپ",
+        copy: "نۆمرانی کۆپیلا",
+        copied: "07704011413 کۆپی اولدی.",
+        servicesTitle: "خیدمەت سێراسی",
+        services: [
+          ["درمانی ماساژ (ئۆنجەلیک)", "قان دۆرانینی یاخشیلاشتیرماق."],
+          ["ماساژ و بادکش‌لە دامار کۆمەکی", "ماساژ، بادکش و دۆدۆرما ئۆتلەری."],
+          ["چین دۆدۆرما ئۆتلەری", "TCM اساسیندا دستەک."],
+          ["طب سوزنی (تاماملایجی)", "سێرانین سۆنوندە تاماملایجی بؤلوم."]
+        ],
+        bookingTitle: "نۆبەت فۆرمی",
+        namePh: "آد و سۆیاد",
+        timePh: "اویغون زامان (مثلاً: یارین ۱۷:۰۰)",
+        notesPh: "قئیدلەر",
+        submit: "واتساپ‌دا گۆندەر",
+        msgHead: "فاخر (TCM)",
+        msgName: "آد", msgService: "خیدمەت", msgTime: "زامان", msgNotes: "قئید"
+      },
+      tr: {
+        title: "Fakher Merkezi — Geleneksel Çin Tıbbı (TCM)",
+        subtitle: "Öncelik terapötik masajda; masaj, kupa ve bitkisel destekle damar tıkanıklıklarının açılmasına yardımcı yaklaşım ve listenin sonunda tamamlayıcı akupunktur.",
+        call: `Doğrudan Ara: ${PHONE_DISPLAY}`,
+        wa: "WhatsApp",
+        copy: "Numarayı Kopyala",
+        copied: "07704011413 kopyalandı.",
+        servicesTitle: "Hizmet Sıralaması",
+        services: [
+          ["Terapötik Masaj (Öncelik)", "Dolaşım desteği ve kas gerginliğinin azaltılması."],
+          ["Masaj ve Kupa ile Damar Desteği", "Masaj, kupa uygulaması ve bitkisel destek."],
+          ["Çin Bitkisel Tıbbı", "TCM yaklaşımına uygun bitkisel destek."],
+          ["Akupunktur (Tamamlayıcı)", "Listenin sonunda tamamlayıcı bölüm olarak."]
+        ],
+        bookingTitle: "Randevu Talebi",
+        namePh: "Ad Soyad",
+        timePh: "Uygun zaman (örn. yarın 17:00)",
+        notesPh: "Notlar veya şikayetler",
+        submit: "WhatsApp ile Gönder",
+        msgHead: "Fakher (TCM)",
+        msgName: "Ad", msgService: "Hizmet", msgTime: "Zaman", msgNotes: "Not"
+      }
+    };
+
+    let currentLang = "ckb";
+
+    function renderLangBar() {
+      const bar = document.getElementById("langBar");
+      bar.innerHTML = "";
+      LANGS.forEach(l => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lang-btn" + (l.code === currentLang ? " active" : "");
+        btn.textContent = l.label;
+        btn.onclick = () => { currentLang = l.code; applyLang(); };
+        bar.appendChild(btn);
+      });
+    }
+
+    function applyLang() {
+      const meta = LANGS.find(l => l.code === currentLang) || LANGS[0];
+      const t = CONTENT[currentLang];
+      document.documentElement.lang = meta.code;
+      document.documentElement.dir = meta.dir;
+
+      document.getElementById("brandTitle").textContent = t.title;
+      document.getElementById("brandSubtitle").textContent = t.subtitle;
+      document.getElementById("callBtn").textContent = t.call;
+      document.getElementById("waBtn").textContent = t.wa;
+      document.getElementById("copyBtn").textContent = t.copy;
+      document.getElementById("servicesTitle").textContent = t.servicesTitle;
+      document.getElementById("bookingTitle").textContent = t.bookingTitle;
+      document.getElementById("clientName").placeholder = t.namePh;
+      document.getElementById("preferredTime").placeholder = t.timePh;
+      document.getElementById("notes").placeholder = t.notesPh;
+      document.getElementById("submitBtn").textContent = t.submit;
+
+      const list = document.getElementById("servicesList");
+      const select = document.getElementById("serviceSelect");
+      list.innerHTML = "";
+      select.innerHTML = "";
+      t.services.forEach(([name, desc], idx) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${name}</strong><span>${desc}</span>`;
+        list.appendChild(li);
+
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+      renderLangBar();
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const t = CONTENT[currentLang];
+      try {
+        await navigator.clipboard.writeText(PHONE_DISPLAY);
+        document.getElementById("copyStatus").textContent = t.copied;
+      } catch {
+        document.getElementById("copyStatus").textContent = PHONE_DISPLAY;
+      }
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = CONTENT[currentLang];
+      const name = document.getElementById("clientName").value.trim();
+      const idx = Number(document.getElementById("serviceSelect").value || 0);
+      const service = (t.services[idx] && t.services[idx][0]) || "";
+      const time = document.getElementById("preferredTime").value.trim() || "-";
+      const notes = document.getElementById("notes").value.trim() || "-";
+
+      const text = [
+        t.msgHead,
+        `${t.msgName}: ${name}`,
+        `${t.msgService}: ${service}`,
+        `${t.msgTime}: ${time}`,
+        `${t.msgNotes}: ${notes}`
+      ].join("\n");
+
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>
