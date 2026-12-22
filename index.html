@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فاخر | طب سنتی چینی، ماساژ درمانی، گیاهان دارویی و طب سوزنی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #fbf8f1;
+      --bg-card: rgba(255, 253, 248, 0.9);
+      --bg-soft: rgba(243, 237, 224, 0.88);
+      --ink-main: #1f2421;
+      --ink-muted: #565d58;
+      --jade: #2b6e5b;
+      --jade-dark: #1d4e40;
+      --jade-soft: rgba(43, 110, 91, 0.11);
+      --cinnabar: #b54534;
+      --cinnabar-soft: rgba(181, 69, 52, 0.1);
+      --sandal: #8d6748;
+      --border-soft: rgba(141, 103, 72, 0.22);
+      --shadow-soft: 0 12px 32px rgba(31, 36, 33, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* پس‌زمینه کمرنگ پاندا برای بخش‌های پس از صفحه اول */
+    .watermark-zone {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .watermark-zone::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("image_75939cc4-3722-4faa-b66d-6ee68dba8d7c.jpg");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: min(560px, 78vw);
+      opacity: 0.075;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .watermark-zone::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(251, 248, 241, 0.72) 0%,
+        rgba(251, 248, 241, 0.56) 50%,
+        rgba(251, 248, 241, 0.76) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .watermark-zone > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* نوار هفت‌زبانه و ناوبری */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 248, 241, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .lang-strip {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 8px 16px;
+    }
+
+    .lang-list {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--jade-dark);
+      background: rgba(255, 253, 248, 0.8);
+      border-color: var(--border-soft);
+    }
+
+    .lang-btn.active {
+      background: var(--jade);
+      color: #fffdf8;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(43, 110, 91, 0.22);
+    }
+
+    .nav-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-seal {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--jade), var(--jade-dark));
+      color: #fffdf8;
+      display: grid;
+      place-items: center;
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(43, 110, 91, 0.2);
+    }
+
+    .brand-title {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--sandal);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-main);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--jade);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--cinnabar);
+      color: #fffdf8;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 18px rgba(181, 69, 52, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #9b3829;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 253, 248, 0.9);
+      color: var(--jade-dark);
+      border: 1px solid rgba(43, 110, 91, 0.35);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--jade-soft);
+    }
+
+    /* صفحه اول (Hero) با تصویر کامل و رنگی پاندا */
+    .hero-section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 34px 20px 54px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--jade-soft);
+      color: var(--jade-dark);
+      border: 1px solid rgba(43, 110, 91, 0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.32;
+      color: var(--ink-main);
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      color: var(--jade);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mini-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--jade-dark);
+      margin-bottom: 2px;
+    }
+
+    .mini-stat span {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-visual {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg-soft);
+    }
+
+    .hero-photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: cover;
+    }
+
+    .hero-caption {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* بخش‌های محتوایی */
+    .section-block {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 54px 20px;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 34px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      color: var(--cinnabar);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      color: var(--ink-main);
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(43, 110, 91, 0.45);
+    }
+
+    .service-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--jade-soft);
+      color: var(--jade-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .service-card.is-last .service-num {
+      background: var(--cinnabar-soft);
+      color: var(--cinnabar);
+    }
+
+    .service-card h3 {
+      font-size: 1.08rem;
+      color: var(--ink-main);
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* تب‌های گیاهان دارویی و اصول طب چینی */
+    .tabs-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--jade);
+      color: #fffdf8;
+      border-color: var(--jade);
+    }
+
+    .detail-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .detail-item {
+      background: rgba(251, 248, 241, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .detail-item h4 {
+      color: var(--jade-dark);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .detail-item p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* بخش نوبت‌دهی و تماس */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .booking-form-card,
+    .contact-side-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink-main);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 253, 248, 0.95);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--jade);
+      box-shadow: 0 0 0 3px var(--jade-soft);
+    }
+
+    .booking-confirm {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--jade-soft);
+      border: 1px solid rgba(43, 110, 91, 0.3);
+      color: var(--jade-dark);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .phone-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 14px 0 18px;
+      text-align: center;
+    }
+
+    .phone-number {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--cinnabar);
+      direction: ltr;
+      display: inline-block;
+      margin: 4px 0;
+    }
+
+    .side-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-section,
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="lang-strip">
+      <div class="lang-list" id="langBar" role="navigation" aria-label="Language Selector">
+        <button type="button" class="lang-btn" data-lang="ku">کوردی</button>
+        <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+        <button type="button" class="lang-btn active" data-lang="fa">فارسی</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="tkm">تورکمانی</button>
+        <button type="button" class="lang-btn" data-lang="tr">Türkçe</button>
+      </div>
+    </div>
+
+    <div class="nav-wrap">
+      <a href="#top" class="brand-box">
+        <div class="brand-seal" id="brandSeal">فا</div>
+        <div>
+          <div class="brand-title" id="brandName">فاخر</div>
+          <div class="brand-sub" id="brandTagline">طب سنتی چینی و درمان‌های مکمل</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#services" id="navServices">خدمات</a>
+        <a href="#herbs-principles" id="navPrinciples">گیاهان و اصول</a>
+        <a href="#booking" id="navBooking">نوبت‌دهی</a>
+      </nav>
+
+      <a href="#booking" class="btn-primary" id="navCta">رزرو نوبت</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- صفحه اول با نمایش کامل و رنگی تصویر پاندا -->
+    <section class="hero-section">
+      <div>
+        <div class="hero-badge" id="heroBadge">رویکرد جامع طب سنتی چینی (TCM)</div>
+        <h1 class="hero-title" id="heroTitle">
+          بازگشت تعادل و جریان روان بدن با <span>فاخر</span>
+        </h1>
+        <p class="hero-desc" id="heroDesc">
+          در مرکز فاخر، نگاه اصلی بر طب سنتی چینی است؛ جایی که ماساژ درمانی، کمک به رفع گرفتگی‌های عروقی با ماساژ، بادکش و گیاهان دارویی در اولویت قرار دارند و طب سوزنی نیز به عنوان یک بخش تخصصی مکمل در کنار این خدمات ارائه می‌شود.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#booking" class="btn-primary" id="heroPrimaryBtn">ثبت درخواست نوبت</a>
+          <a href="#services" class="btn-secondary" id="heroSecondaryBtn">مشاهده فهرست خدمات</a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="mini-stat">
+            <strong id="stat1Title">ماساژ و رفع گرفتگی عروق</strong>
+            <span id="stat1Desc">بهبود گردش خون و رهایی از تنش عضلانی</span>
+          </div>
+          <div class="mini-stat">
+            <strong id="stat2Title">گیاهان دارویی سنتی</strong>
+            <span id="stat2Desc">ترکیبات گیاهی متناسب با مزاج و نیاز فرد</span>
+          </div>
+          <div class="mini-stat">
+            <strong id="stat3Title">طب سوزنی تخصصی</strong>
+            <span id="stat3Desc">بخش مکمل برای تنظیم جریان انرژی بدن</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-photo-frame">
+          <img
+            src="image_75939cc4-3722-4faa-b66d-6ee68dba8d7c.jpg"
+            alt="پاندای نشسته با نماد یین و یانگ و نمادهای طب سنتی چینی فاخر"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22760%22 viewBox=%220 0 600 760%22><rect width=%22600%22 height=%22760%22 fill=%22%23f3ede0%22/><circle cx=%22300%22 cy=%22230%22 r=%22115%22 fill=%22%23ffffff%22 stroke=%22%23232724%22 stroke-width=%2210%22/><circle cx=%22205%22 cy=%22145%22 r=%2242%22 fill=%22%23232724%22/><circle cx=%22395%22 cy=%22145%22 r=%2242%22 fill=%22%23232724%22/><ellipse cx=%22300%22 cy=%22485%22 rx=%22165%22 ry=%22175%22 fill=%22%23232724%22/><text x=%22300%22 y=%22710%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2224%22 fill=%22%232b6e5b%22>فاخر - طب سنتی چینی</text></svg>');"
+          />
+        </div>
+        <div class="hero-caption" id="heroCaption">
+          نماد تعادل یین و یانگ و طب سنتی چینی در مجموعه فاخر
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش‌های بعدی با پس‌زمینه کمرنگ پاندا -->
+    <div class="watermark-zone">
+      <section class="section-block" id="services">
+        <div class="section-head">
+          <span class="section-kicker" id="servicesKicker">خدمات تخصصی فاخر</span>
+          <h2 class="section-title" id="servicesTitle">ترکیب هماهنگ درمان‌های دستی، گیاهی و طب سوزنی</h2>
+          <p class="section-desc" id="servicesDesc">
+            خدمات بر اساس اصول طب سنتی چینی چیده شده‌اند تا ابتدا گردش خون، رفع گرفتگی‌ها و تقویت بدن انجام شود و طب سوزنی در انتهای فهرست به عنوان بخش مکمل در نظر گرفته شود.
+          </p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </section>
+
+      <section class="section-block" id="herbs-principles">
+        <div class="section-head">
+          <span class="section-kicker" id="tabsKicker">دانش و کارکرد درمانی</span>
+          <h2 class="section-title" id="tabsTitle">گیاهان دارویی، ماساژ عروقی و اصول طب چینی</h2>
+          <p class="section-desc" id="tabsDesc">
+            برای آشنایی سریع با نحوه عملکرد بخش‌های مختلف، یکی از دسته‌های زیر را انتخاب کنید.
+          </p>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="herbs" id="tabHerbs">گیاهان دارویی</button>
+          <button type="button" class="tab-btn" data-tab="massage" id="tabMassage">ماساژ و رفع گرفتگی</button>
+          <button type="button" class="tab-btn" data-tab="balance" id="tabBalance">اصول یین و یانگ</button>
+        </div>
+
+        <div class="detail-panel" id="detailPanel"></div>
+      </section>
+
+      <section class="section-block" id="booking">
+        <div class="section-head">
+          <span class="section-kicker" id="bookingKicker">رزرو و هماهنگی</span>
+          <h2 class="section-title" id="bookingTitle">سیستم نوبت‌دهی مرکز فاخر</h2>
+          <p class="section-desc" id="bookingDesc">
+            اطلاعات خود را وارد کنید تا درخواست نوبت آماده شود یا مستقیماً از طریق شماره تماس ثبت‌شده هماهنگ کنید.
+          </p>
+        </div>
+
+        <div class="booking-grid">
+          <form class="booking-form-card" id="bookingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName" id="lblName">نام و نام خانوادگی</label>
+                <input type="text" id="fullName" required placeholder="نام خود را وارد کنید" />
+              </div>
+              <div class="form-group">
+                <label for="clientPhone" id="lblClientPhone">شماره تماس شما</label>
+                <input type="tel" id="clientPhone" required placeholder="0770..." />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="serviceSelect" id="lblService">نوع خدمت درخواستی</label>
+                <select id="serviceSelect"></select>
+              </div>
+              <div class="form-group">
+                <label for="preferredDate" id="lblDate">تاریخ پیشنهادی</label>
+                <input type="date" id="preferredDate" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="notes" id="lblNotes">توضیحات یا شرایط جسمی (اختیاری)</label>
+              <textarea id="notes" rows="3" placeholder="در صورت وجود گرفتگی عضلانی، خستگی یا نیاز خاص توضیح دهید..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submitBookingBtn">ثبت درخواست نوبت</button>
+
+            <div class="booking-confirm" id="bookingConfirm" role="status" aria-live="polite"></div>
+          </form>
+
+          <aside class="contact-side-card">
+            <h3 id="contactCardTitle">ارتباط مستقیم با فاخر</h3>
+            <p id="contactCardDesc" style="color: var(--ink-muted); font-size: 0.9rem; margin-top: 6px;">
+              برای هماهنگی سریع‌تر نوبت و دریافت راهنمایی اولیه با شماره زیر در ارتباط باشید:
+            </p>
+
+            <div class="phone-box">
+              <div id="phoneLabel" style="font-size: 0.85rem; color: var(--ink-muted);">شماره تماس نوبت‌دهی (کد عراق)</div>
+              <div class="phone-number" id="clinicPhoneDisplay">07704011413</div>
+            </div>
+
+            <div class="side-actions">
+              <a href="tel:07704011413" class="btn-primary" id="callBtn">تماس مستقیم: 07704011413</a>
+              <button type="button" class="btn-secondary" id="copyPhoneBtn">کپی کردن شماره 07704011413</button>
+              <a href="https://wa.me/9647704011413" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="waBtn">پیام در واتساپ</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p id="footerText">فاخر — مرکز طب سنتی چینی، ماساژ درمانی، گیاهان دارویی و طب سوزنی | شماره تماس: 07704011413</p>
+  </footer>
+
+  <script>
+    const CLINIC_PHONE = "07704011413";
+
+    const TRANSLATIONS = {
+      fa: {
+        dir: "rtl",
+        lang: "fa",
+        seal: "فا",
+        brandName: "فاخر",
+        brandTagline: "طب سنتی چینی و درمان‌های مکمل",
+        navServices: "خدمات",
+        navPrinciples: "گیاهان و اصول",
+        navBooking: "نوبت‌دهی",
+        navCta: "رزرو نوبت",
+        heroBadge: "رویکرد جامع طب سنتی چینی (TCM)",
+        heroTitle: 'بازگشت تعادل و جریان روان بدن با <span>فاخر</span>',
+        heroDesc: "در مرکز فاخر، نگاه اصلی بر طب سنتی چینی است؛ جایی که ماساژ درمانی، کمک به رفع گرفتگی‌های عروقی با ماساژ، بادکش و گیاهان دارویی در اولویت قرار دارند و طب سوزنی نیز به عنوان یک بخش تخصصی مکمل در کنار این خدمات ارائه می‌شود.",
+        heroPrimaryBtn: "ثبت درخواست نوبت",
+        heroSecondaryBtn: "مشاهده فهرست خدمات",
+        stat1Title: "ماساژ و رفع گرفتگی عروق",
+        stat1Desc: "بهبود گردش خون و رهایی از تنش عضلانی",
+        stat2Title: "گیاهان دارویی سنتی",
+        stat2Desc: "ترکیبات گیاهی متناسب با مزاج و نیاز فرد",
+        stat3Title: "طب سوزنی تخصصی",
+        stat3Desc: "بخش مکمل برای تنظیم جریان انرژی بدن",
+        heroCaption: "نماد تعادل یین و یانگ و طب سنتی چینی در مجموعه فاخر",
+        servicesKicker: "خدمات تخصصی فاخر",
+        servicesTitle: "ترکیب هماهنگ درمان‌های دستی، گیاهی و طب سوزنی",
+        servicesDesc: "خدمات بر اساس اصول طب سنتی چینی چیده شده‌اند تا ابتدا گردش خون، رفع گرفتگی‌ها و تقویت بدن انجام شود و طب سوزنی در انتهای فهرست به عنوان بخش مکمل در نظر گرفته شود.",
+        services: [
+          {
+            title: "ماساژ درمانی و رفع گرفتگی‌های عروقی با ماساژ",
+            desc: "تکنیک‌های هدفمند ماساژ چینی برای کمک به بهبود گردش خون، کاهش سنگینی اندام‌ها و رفع گرفتگی‌های عروقی و عضلانی."
+          },
+          {
+            title: "درمان با گیاهان دارویی سنتی چینی",
+            desc: "استفاده از گیاهان دارویی و فرمولاسیون‌های سنتی برای حمایت از تعادل درونی، تقویت مزاج و بهبود عملکرد بدن."
+          },
+          {
+            title: "بادکش درمانی و آزادسازی مسیرهای تنش",
+            desc: "کمک به افزایش خون‌رسانی موضعی، کاهش کوفتگی عمیق و سبک‌تر شدن نواحی گرفته بدن."
+          },
+          {
+            title: "طب سوزنی",
+            desc: "بخش مکمل و تخصصی طب سنتی چینی برای کمک به تنظیم جریان انرژی، آرام‌سازی سیستم عصبی و هم‌افزایی با سایر روش‌ها."
+          }
+        ],
+        tabsKicker: "دانش و کارکرد درمانی",
+        tabsTitle: "گیاهان دارویی، ماساژ عروقی و اصول طب چینی",
+        tabsDesc: "برای آشنایی سریع با نحوه عملکرد بخش‌های مختلف، یکی از دسته‌های زیر را انتخاب کنید.",
+        tabHerbs: "گیاهان دارویی",
+        tabMassage: "ماساژ و رفع گرفتگی",
+        tabBalance: "اصول یین و یانگ",
+        tabs: {
+          herbs: [
+            { title: "ریشه و عصاره‌های گیاهی", desc: "بهره‌گیری از گیاهان سنتی برای تقویت توان عمومی بدن و حمایت از متابولیسم." },
+            { title: "دمنوش‌ها و ترکیبات گرم‌کننده", desc: "مناسب برای کمک به بهبود سردی مزاج و افزایش حس گرما و تحرک در بدن." },
+            { title: "تطبیق با شرایط فردی", desc: "انتخاب گیاهان متناسب با وضعیت هر مراجعه‌کننده به جای نسخه‌های یکسان." }
+          ],
+          massage: [
+            { title: "بهبود جریان خون و عروق", desc: "کمک به روان‌تر شدن گردش خون با ماساژ اصولی در نواحی دچار گرفتگی و سنگینی." },
+            { title: "کاهش گرفتگی‌های عضلانی", desc: "آزادسازی نقاط تنش‌زا در گردن، شانه، کمر و پاها پس از فعالیت‌های روزمره یا استرس." },
+            { title: "آرام‌سازی و بازیابی توان", desc: "ایجاد حس سبکی و بازگشت انرژی پس از دوره‌های خستگی جسمی طولانی." }
+          ],
+          balance: [
+            { title: "تعادل یین و یانگ", desc: "سلامت در طب چینی بر پایه هماهنگی میان نیروهای مکمل در بدن شکل می‌گیرد." },
+            { title: "جریان روان چی و خون", desc: "انسداد یا کندی جریان باعث ناراحتی و گرفتگی می‌شود و باز کردن آن اساس بهبود است." },
+            { title: "نگاه کل‌نگر به انسان", desc: "توجه هم‌زمان به سبک زندگی، خواب، تغذیه، تنش روزانه و وضعیت جسمی فرد." }
+          ]
+        },
+        bookingKicker: "رزرو و هماهنگی",
+        bookingTitle: "سیستم نوبت‌دهی مرکز فاخر",
+        bookingDesc: "اطلاعات خود را وارد کنید تا درخواست نوبت آماده شود یا مستقیماً از طریق شماره تماس ثبت‌شده هماهنگ کنید.",
+        lblName: "نام و نام خانوادگی",
+        phName: "نام خود را وارد کنید",
+        lblClientPhone: "شماره تماس شما",
+        lblService: "نوع خدمت درخواستی",
+        lblDate: "تاریخ پیشنهادی",
+        lblNotes: "توضیحات یا شرایط جسمی (اختیاری)",
+        phNotes: "در صورت وجود گرفتگی عضلانی، خستگی یا نیاز خاص توضیح دهید...",
+        submitBookingBtn: "ثبت درخواست نوبت",
+        contactCardTitle: "ارتباط مستقیم با فاخر",
+        contactCardDesc: "برای هماهنگی سریع‌تر نوبت و دریافت راهنمایی اولیه با شماره زیر در ارتباط باشید:",
+        phoneLabel: "شماره تماس نوبت‌دهی (کد عراق)",
+        callBtn: `تماس مستقیم: ${CLINIC_PHONE}`,
+        copyPhoneBtn: `کپی کردن شماره ${CLINIC_PHONE}`,
+        copiedMsg: `شماره ${CLINIC_PHONE} کپی شد.`,
+        waBtn: "پیام در واتساپ",
+        footerText: `فاخر — مرکز طب سنتی چینی، ماساژ درمانی، گیاهان دارویی و طب سوزنی | شماره تماس: ${CLINIC_PHONE}`,
+        confirmText: (name, service, date, phone) =>
+          `درخواست نوبت برای «${name}» جهت خدمت «${service}» در تاریخ «${date}» ثبت شد. برای نهایی کردن زمان دقیق، با شماره ${phone} تماس بگیرید یا پیام دهید.`
+      },
+      ku: {
+        dir: "rtl",
+        lang: "ckb",
+        seal: "فا",
+        brandName: "فاخر",
+        brandTagline: "پزیشکیی نەریتیی چینی و چارەسەریی تەواوکەر",
+        navServices: "خزمەتگوزارییەکان",
+        navPrinciples: "گیا و بنەماکان",
+        navBooking: "دانانی نۆرە",
+        navCta: "وەرگرتنی نۆرە",
+        heroBadge: "تێڕوانینی گشتیی پزیشکیی نەریتیی چینی (TCM)",
+        heroTitle: 'گەڕانەوەی هاوسەنگی و سوڕی ئاسایی لەش لەگەڵ <span>فاخر</span>',
+        heroDesc: "لە سەنتەری فاخر، گرنگیی سەرەکی لەسەر پزیشکیی نەریتیی چینییە؛ مەساجی چارەسەری، یارمەتیدانی کردنەوەی گیرانی دەمارەکان بە مەساج، کەڵەشێر/بادکێش و گیا دەرمانییەکان لە پێشەوەن و دەرزی ئاژنینیش وەک بەشێکی تەواوکەری پسپۆڕ پێشکەش دەکرێت.",
+        heroPrimaryBtn: "تۆمارکردنی داوای نۆرە",
+        heroSecondaryBtn: "بینینی لیستی خزمەتگوزارییەکان",
+        stat1Title: "مەساج و کردنەوەی گیرانی دەمار",
+        stat1Desc: "باشترکردنی سوڕی خوێن و کەمکردنەوەی گرژیی ماسولکە",
+        stat2Title: "گیا دەرمانییە نەریتییەکان",
+        stat2Desc: "تێکەڵەی گیایی گونجاو لەگەڵ باری کەسەکە",
+        stat3Title: "دەرزی ئاژنینی پسپۆڕی",
+        stat3Desc: "بەشی تەواوکەر بۆ ڕێکخستنی وزەی لەش",
+        heroCaption: "هێمای هاوسەنگیی یین و یانگ و پزیشکیی چینی لە فاخر",
+        servicesKicker: "خزمەتگوزارییە پسپۆڕییەکانی فاخر",
+        servicesTitle: "تێکەڵەی چارەسەریی دەستی، گیایی و دەرزی ئاژنین",
+        servicesDesc: "خزمەتگوزارییەکان بەپێی بنەمای پزیشکیی چینی ڕێکخراون کە سەرەتا سوڕی خوێن و کردنەوەی گیرانەکان بێت و دەرزی ئاژنین لە کۆتایی لیستەکەدا وەک بەشی تەواوکەر دابنرێت.",
+        services: [
+          { title: "مەساجی چارەسەری و کردنەوەی گیرانی دەمارەکان بە مەساج", desc: "تەکنیکەکانی مەساجی چینی بۆ یارمەتیدانی باشتربوونی سوڕی خوێن و کەمکردنەوەی گیران." },
+          { title: "چارەسەر بە گیا دەرمانییە نەریتییە چینیەکان", desc: "بەکارهێنانی گیا دەرمانییەکان بۆ پشتیوانیی هاوسەنگیی ناوەوە و بەهێزکردنی لەش." },
+          { title: "بادکێش و کردنەوەی خاڵە گرژبووەکان", desc: "یارمەتیدانی زیادبوونی هاتوچۆی خوێن و سووکبوونی ناوچە ماندووەکانی لەش." },
+          { title: "دەرزی ئاژنین", desc: "بەشی تەواوکەری پزیشکیی چینی بۆ هاوکاری لە ڕێکخستنی وزە و ئارامکردنەوەی دەمارەکان." }
+        ],
+        tabsKicker: "زانیاری و شێوازی کار",
+        tabsTitle: "گیا دەرمانییەکان، مەساج و بنەماکانی پزیشکیی چینی",
+        tabsDesc: "یەکێک لە بەشەکانی خوارەوە هەڵبژێرە بۆ زانیاری زیاتر.",
+        tabHerbs: "گیا دەرمانییەکان",
+        tabMassage: "مەساج و کردنەوەی گیران",
+        tabBalance: "بنەماکانی یین و یانگ",
+        tabs: {
+          herbs: [
+            { title: "ڕەگ و پێکهاتە گیاییەکان", desc: "بەکارهێنانی گیا نەریتییەکان بۆ پشتیوانیی توانای گشتیی لەش." },
+            { title: "پێکهاتە گەرمکەرەوەکان", desc: "گونجاو بۆ یارمەتیدانی کەمکردنەوەی ساردی و زیادکردنی چالاکیی لەش." },
+            { title: "گونجاندن لەگەڵ بارودۆخی کەسەکە", desc: "هەڵبژاردنی پێکهاتەکان بەپێی پێویستیی هەر کەسێک." }
+          ],
+          massage: [
+            { title: "باشترکردنی سوڕی خوێن", desc: "یارمەتیدانی ڕۆیشتنی ئاسایی خوێن لە ناوچە گیربووەکاندا بە مەساجی ڕێکخراو." },
+            { title: "کەمکردنەوەی گرژیی ماسولکە", desc: "خاوکردنەوەی مل، شان، پشت و قاچەکان دوای ماندووبوونی ڕۆژانە." },
+            { title: "حەوانەوە و نوێبوونەوەی وزە", desc: "بەخشینی هەستی سووکی دوای ماوەکانی هیلاکی." }
+          ],
+          balance: [
+            { title: "هاوسەنگیی یین و یانگ", desc: "تەندروستی لە پزیشکیی چینیدا لەسەر هاوسەنگیی نێوان هێزە تەواوکەرەکانە." },
+            { title: "جووڵەی ئاسایی چی و خوێن", desc: "وەستانی سوڕ و وزە دەبێتە هۆی ناڕەحەتی و گیران." },
+            { title: "تێڕوانینی گشتی بۆ مرۆڤ", desc: "سەرنجدان بە شێوازی ژیان، خەو، خۆراک و باری جەستەیی." }
+          ]
+        },
+        bookingKicker: "نۆرە و پەیوەندی",
+        bookingTitle: "سیستەمی نۆرەگرتنی سەنتەری فاخر",
+        bookingDesc: "زانیارییەکانت بنووسە بۆ ئامادەکردنی داوای نۆرە یان ڕاستەوخۆ پەیوەندی بکە.",
+        lblName: "ناو و پاشناو",
+        phName: "ناوت بنووسە",
+        lblClientPhone: "ژمارەی مۆبایلی تۆ",
+        lblService: "جۆری خزمەتگوزاری",
+        lblDate: "بەرواری پێشنیارکراو",
+        lblNotes: "تێبینی یان باری تەندروستی (ئارەزوومەندانە)",
+        phNotes: "ئەگەر گرژی یان ماندووبوون هەیە لێرە بینووسە...",
+        submitBookingBtn: "تۆمارکردنی داوای نۆرە",
+        contactCardTitle: "پەیوەندیی ڕاستەوخۆ لەگەڵ فاخر",
+        contactCardDesc: "بۆ ڕێکخستنی خێراتری نۆرە پەیوەندی بەم ژمارەیەوە بکە:",
+        phoneLabel: "ژمارەی پەیوەندی نۆرە (کۆدی عێراق)",
+        callBtn: `پەیوەندیی ڕاستەوخۆ: ${CLINIC_PHONE}`,
+        copyPhoneBtn: `کۆپیکردنی ژمارە ${CLINIC_PHONE}`,
+        copiedMsg: `ژمارە ${CLINIC_PHONE} کۆپی کرا.`,
+        waBtn: "نامە لە واتساپ",
+        footerText: `فاخر — پزیشکیی نەریتیی چینی، مەساج، گیا دەرمانییەکان و دەرزی ئاژنین | پەیوەندی: ${CLINIC_PHONE}`,
+        confirmText: (name, service, date, phone) =>
+          `داوای نۆرە بۆ «${name}» بۆ خزمەتگوزاریی «${service}» لە بەرواری «${date}» تۆمار کرا. بۆ دڵنیابوونەوە پەیوەندی بە ${phone} بکە.`
+      },
+      ar: {
+        dir: "rtl",
+        lang: "ar",
+        seal: "فا",
+        brandName: "فاخر",
+        brandTagline: "الطب الصيني التقليدي والعلاجات التكميلية",
+        navServices: "الخدمات",
+        navPrinciples: "الأعشاب والمبادئ",
+        navBooking: "الحجز",
+        navCta: "احجز موعداً",
+        heroBadge: "رؤية شاملة للطب الصيني التقليدي (TCM)",
+        heroTitle: 'استعادة التوازن والانسياب الطبيعي للجسم مع <span>فاخر</span>',
+        heroDesc: "في مركز فاخر يتركز التوجه العام على الطب الصيني التقليدي؛ حيث تتصدر جلسات المساج العلاجي، والمساعدة في تخفيف الانسدادات الوعائية بالمساج، والحجامة، والأعشاب الطبية الأولوية، بينما يُقدَّم الوخز بالإبر كقسم تخصصي مكمّل.",
+        heroPrimaryBtn: "إرسال طلب موعد",
+        heroSecondaryBtn: "استعراض قائمة الخدمات",
+        stat1Title: "المساج وتخفيف الانسداد الوعائي",
+        stat1Desc: "دعم الدورة الدموية وتخفيف الشد العضلي",
+        stat2Title: "الأعشاب الطبية التقليدية",
+        stat2Desc: "تركيبات عشبية ملائمة لحالة المستفيد",
+        stat3Title: "الوخز بالإبر التخصصي",
+        stat3Desc: "ركن مكمّل لتنظيم مسارات الطاقة في الجسم",
+        heroCaption: "رمز توازن الين واليانغ والطب الصيني في فاخر",
+        servicesKicker: "خدمات فاخر التخصصية",
+        servicesTitle: "تكامل العلاج اليدوي والأعشاب والوخز بالإبر",
+        servicesDesc: "تُرتّب الخدمات وفق مبادئ الطب الصيني التقليدي بحيث تأتي الدورة الدموية وتخفيف الانسدادات أولاً ويأتي الوخز بالإبر في نهاية القائمة كجزء مكمّل.",
+        services: [
+          { title: "المساج العلاجي وتخفيف الانسدادات الوعائية بالمساج", desc: "تقنيات مساج صينية للمساعدة في تحسين الدورة الدموية وتخفيف ثقل الأطراف والانسدادات." },
+          { title: "العلاج بالأعشاب الطبية الصينية التقليدية", desc: "استخدام الأعشاب والتركيبات التقليدية لدعم التوازن الداخلي وتعزيز حيوية الجسم." },
+          { title: "الحجامة وتخفيف مواضع الشد", desc: "المساعدة في تنشيط التروية الموضعية وتخفيف الإجهاد العميق في الجسم." },
+          { title: "الوخز بالإبر", desc: "قسم مكمّل في الطب الصيني للمساعدة في تنظيم تدفق الطاقة وتهدئة الجهاز العصبي." }
+        ],
+        tabsKicker: "المعرفة والآلية العلاجية",
+        tabsTitle: "الأعشاب الطبية، المساج، ومبادئ الطب الصيني",
+        tabsDesc: "اختر أحد التبويبات التالية للاطلاع على تفاصيل كل جانب.",
+        tabHerbs: "الأعشاب الطبية",
+        tabMassage: "المساج وتخفيف الانسداد",
+        tabBalance: "مبادئ الين واليانغ",
+        tabs: {
+          herbs: [
+            { title: "الجذور والخلاصات النباتية", desc: "توظيف الأعشاب التقليدية لدعم القدرة العامة للجسم." },
+            { title: "المشروبات والتركيبات الدافئة", desc: "مناسبة للمساعدة في موازنة البرودة وتعزيز النشاط." },
+            { title: "الملاءمة مع الحالة الفردية", desc: "اختيار الأعشاب بحسب طبيعة كل حالة." }
+          ],
+          massage: [
+            { title: "تحسين الدورة الدموية", desc: "المساعدة في انسياب الدم في المناطق التي تعاني من الركود والشد." },
+            { title: "تخفيف الشد العضلي", desc: "إرخاء الرقبة والكتفين والظهر والساقين بعد الإجهاد اليومي." },
+            { title: "الراحة واستعادة النشاط", desc: "منح شعور بالخفة بعد فترات التعب." }
+          ],
+          balance: [
+            { title: "توازن الين واليانغ", desc: "تعتمد العافية في الطب الصيني على انسجام القوى المتكاملة." },
+            { title: "انسياب التشي والدم", desc: "ركود الحركة يسبب الانزعاج، وتحريكها أساس التحسن." },
+            { title: "نظرة شاملة للإنسان", desc: "مراعاة نمط الحياة والنوم والغذاء والحالة الجسدية." }
+          ]
+        },
+        bookingKicker: "الحجز والتنسيق",
+        bookingTitle: "نظام حجز المواعيد في فاخر",
+        bookingDesc: "أدخل بياناتك لتجهيز طلب الموعد أو تواصل مباشرة عبر الرقم المعتمد.",
+        lblName: "الاسم الكامل",
+        phName: "أدخل اسمك",
+        lblClientPhone: "رقم هاتفك",
+        lblService: "الخدمة المطلوبة",
+        lblDate: "التاريخ المقترح",
+        lblNotes: "ملاحظات أو الحالة الجسدية (اختياري)",
+        phNotes: "اذكر أي شد عضلي أو إرهاق أو ملاحظة...",
+        submitBookingBtn: "إرسال طلب الموعد",
+        contactCardTitle: "التواصل المباشر مع فاخر",
+        contactCardDesc: "لتنسيق الموعد والاستفسار تواصل عبر الرقم التالي:",
+        phoneLabel: "رقم الحجز والتواصل (رمز العراق)",
+        callBtn: `اتصال مباشر: ${CLINIC_PHONE}`,
+        copyPhoneBtn: `نسخ الرقم ${CLINIC_PHONE}`,
+        copiedMsg: `تم نسخ الرقم ${CLINIC_PHONE}.`,
+        waBtn: "رسالة واتساب",
+        footerText: `فاخر — الطب الصيني التقليدي، المساج، الأعشاب الطبية والوخز بالإبر | هاتف: ${CLINIC_PHONE}`,
+        confirmText: (name, service, date, phone) =>
+          `تم تجهيز طلب الموعد لـ «${name}» لخدمة «${service}» بتاريخ «${date}». لتأكيد الموعد تواصل على ${phone}.`
+      },
+      hi: {
+        dir: "ltr",
+        lang: "hi",
+        seal: "फा",
+        brandName: "फ़ाख़र (Fakher)",
+        brandTagline: "पारंपरिक चीनी चिकित्सा और पूरक उपचार",
+        navServices: "सेवाएं",
+        navPrinciples: "जड़ी-बूटियां और सिद्धांत",
+        navBooking: "अपॉइंटमेंट",
+        navCta: "बुक करें",
+        heroBadge: "पारंपरिक चीनी चिकित्सा (TCM) दृष्टिकोण",
+        heroTitle: '<span>फ़ाख़र</span> के साथ शरीर में संतुलन और प्रवाह',
+        heroDesc: "फ़ाख़र केंद्र का मुख्य ध्यान पारंपरिक चीनी चिकित्सा पर है; जहां चिकित्सीय मसाज, मसाज द्वारा संवहनी अवरोधों से राहत, कपिंग और औषधीय जड़ी-बूटियों को प्राथमिकता दी जाती है, और एक्यूपंक्चर एक पूरक विशेषज्ञ सेवा के रूप में शामिल है।",
+        heroPrimaryBtn: "अपॉइंटमेंट अनुरोध भेजें",
+        heroSecondaryBtn: "सेवाओं की सूची देखें",
+        stat1Title: "मसाज व संवहनी राहत",
+        stat1Desc: "रक्त संचार में सहायता और मांसपेशियों का तनाव कम करना",
+        stat2Title: "पारंपरिक जड़ी-बूटियां",
+        stat2Desc: "व्यक्तिगत स्थिति के अनुसार हर्बल संयोजन",
+        stat3Title: "विशेषज्ञ एक्यूपंक्चर",
+        stat3Desc: "ऊर्जा संतुलन के लिए पूरक सेवा",
+        heroCaption: "फ़ाख़र में यिन-यांग संतुलन और चीनी चिकित्सा का प्रतीक",
+        servicesKicker: "फ़ाख़र की सेवाएं",
+        servicesTitle: "मसाज, जड़ी-बूटियों और एक्यूपंक्चर का समन्वय",
+        servicesDesc: "सेवाएं पारंपरिक चीनी चिकित्सा के सिद्धांतों के अनुसार क्रमबद्ध हैं, जहां एक्यूपंक्चर सूची के अंत में पूरक भाग के रूप में आता है।",
+        services: [
+          { title: "चिकित्सीय मसाज और मसाज द्वारा संवहनी अवरोधों में राहत", desc: "रक्त संचार बेहतर करने तथा जकड़न और संवहनी अवरोधों को कम करने के लिए चीनी मसाज तकनीकें।" },
+          { title: "पारंपरिक चीनी औषधीय जड़ी-बूटियों से उपचार", desc: "आंतरिक संतुलन और शरीर की मजबूती के लिए जड़ी-बूटियों व पारंपरिक मिश्रणों का उपयोग।" },
+          { title: "कपिंग और तनाव मुक्ति", desc: "स्थानीय रक्त प्रवाह और गहरी थकान में आराम देने में सहायक।" },
+          { title: "एक्यूपंक्चर", desc: "ऊर्जा प्रवाह को संतुलित करने और तंत्रिका तंत्र को शांत करने के लिए पूरक विशेषज्ञ सेवा।" }
+        ],
+        tabsKicker: "कार्यप्रणाली",
+        tabsTitle: "जड़ी-बूटियां, मसाज और चीनी चिकित्सा सिद्धांत",
+        tabsDesc: "विवरण देखने के लिए नीचे दिए गए टैब चुनें।",
+        tabHerbs: "जड़ी-बूटियां",
+        tabMassage: "मसाज व राहत",
+        tabBalance: "यिन और यांग",
+        tabs: {
+          herbs: [
+            { title: "जड़ें और हर्बल अर्क", desc: "शरीर की सामान्य शक्ति को सहारा देने वाली पारंपरिक जड़ी-बूटियां।" },
+            { title: "उष्णतावर्धक मिश्रण", desc: "ठंडक संतुलित करने और सक्रियता बढ़ाने में सहायक।" },
+            { title: "व्यक्तिगत अनुकूलन", desc: "व्यक्ति की आवश्यकता के अनुसार चयन।" }
+          ],
+          massage: [
+            { title: "रक्त संचार में सुधार", desc: "जकड़े हिस्सों में मसाज से रक्त प्रवाह को सहज बनाने में सहायता।" },
+            { title: "मांसपेशियों की जकड़न में कमी", desc: "गर्दन, कंधे, पीठ और पैरों के तनाव में आराम।" },
+            { title: "विश्राम और ताजगी", desc: "थकान के बाद हल्कापन महसूस करने में सहायक।" }
+          ],
+          balance: [
+            { title: "यिन और यांग संतुलन", desc: "चीनी चिकित्सा में स्वास्थ्य पूरक शक्तियों के तालमेल पर आधारित है।" },
+            { title: "ची और रक्त का प्रवाह", desc: "अवरोध से असहजता होती है और प्रवाह बहाल करना मुख्य आधार है।" },
+            { title: "समग्र दृष्टिकोण", desc: "जीवनशैली, नींद, आहार और शारीरिक स्थिति पर ध्यान।" }
+          ]
+        },
+        bookingKicker: "बुकिंग और संपर्क",
+        bookingTitle: "फ़ाख़र अपॉइंटमेंट सिस्टम",
+        bookingDesc: "अपना विवरण भरें या दिए गए नंबर पर सीधे संपर्क करें।",
+        lblName: "पूरा नाम",
+        phName: "अपना नाम लिखें",
+        lblClientPhone: "आपका फ़ोन नंबर",
+        lblService: "वांछित सेवा",
+        lblDate: "पसंदीदा तिथि",
+        lblNotes: "नोट्स या शारीरिक स्थिति (वैकल्पिक)",
+        phNotes: "जकड़न या थकान से जुड़ी जानकारी लिखें...",
+        submitBookingBtn: "अनुरोध दर्ज करें",
+        contactCardTitle: "फ़ाख़र से सीधा संपर्क",
+        contactCardDesc: "समय तय करने के लिए नीचे दिए नंबर पर संपर्क करें:",
+        phoneLabel: "बुकिंग संपर्क नंबर (इराक कोड)",
+        callBtn: `सीधा कॉल: ${CLINIC_PHONE}`,
+        copyPhoneBtn: `नंबर कॉपी करें ${CLINIC_PHONE}`,
+        copiedMsg: `नंबर ${CLINIC_PHONE} कॉपी हो गया।`,
+        waBtn: "व्हाट्सएप संदेश",
+        footerText: `फ़ाख़र — पारंपरिक चीनी चिकित्सा, मसाज, जड़ी-बूटियां और एक्यूपंक्चर | फ़ोन: ${CLINIC_PHONE}`,
+        confirmText: (name, service, date, phone) =>
+          `«${name}» के लिए «${service}» सेवा हेतु «${date}» का अनुरोध तैयार है। पुष्टि के लिए ${phone} पर संपर्क करें।`
+      },
+      en: {
+        dir: "ltr",
+        lang: "en",
+        seal: "FA",
+        brandName: "Fakher",
+        brandTagline: "Traditional Chinese Medicine & Complementary Care",
+        navServices: "Services",
+        navPrinciples: "Herbs & Principles",
+        navBooking: "Booking",
+        navCta: "Book Now",
+        heroBadge: "Holistic Traditional Chinese Medicine (TCM)",
+        heroTitle: 'Restoring Balance and Smooth Flow with <span>Fakher</span>',
+        heroDesc: "At Fakher, the overarching focus is Traditional Chinese Medicine—placing massage therapy, assisting with vascular blockage relief through massage, cupping, and herbal medicine at the forefront, while offering acupuncture as a specialized complementary part of care.",
+        heroPrimaryBtn: "Request an Appointment",
+        heroSecondaryBtn: "Explore Services",
+        stat1Title: "Massage & Vascular Relief",
+        stat1Desc: "Supporting circulation and easing muscular tension",
+        stat2Title: "Traditional Herbal Care",
+        stat2Desc: "Herbal blends tailored to individual constitution",
+        stat3Title: "Specialized Acupuncture",
+        stat3Desc: "Complementary modality for energy balance",
+        heroCaption: "Yin-Yang balance and Traditional Chinese Medicine motif at Fakher",
+        servicesKicker: "Fakher Services",
+        servicesTitle: "Manual Therapy, Herbal Medicine & Acupuncture",
+        servicesDesc: "Services are structured around Traditional Chinese Medicine principles, placing circulation, blockage relief, and herbal support first, with acupuncture as the final complementary item.",
+        services: [
+          { title: "Massage Therapy & Vascular Blockage Relief via Massage", desc: "Targeted Chinese massage techniques to support healthy circulation and ease stiffness and vascular blockages." },
+          { title: "Traditional Chinese Herbal Medicine", desc: "Herbal remedies and traditional formulations to support internal balance and overall vitality." },
+          { title: "Cupping Therapy & Tension Release", desc: "Supporting local blood flow and relieving deep muscular tightness." },
+          { title: "Acupuncture", desc: "A specialized complementary TCM service to help regulate energy flow and calm the nervous system." }
+        ],
+        tabsKicker: "Practice & Principles",
+        tabsTitle: "Herbal Medicine, Circulatory Massage & TCM Principles",
+        tabsDesc: "Select a tab below to review how each pillar works.",
+        tabHerbs: "Herbal Medicine",
+        tabMassage: "Massage & Blockage Relief",
+        tabBalance: "Yin & Yang Principles",
+        tabs: {
+          herbs: [
+            { title: "Roots & Botanical Extracts", desc: "Traditional herbs selected to support overall bodily resilience." },
+            { title: "Warming Formulas", desc: "Suited to help counter coldness and support daily vitality." },
+            { title: "Individualized Selection", desc: "Tailored to the person's needs rather than one-size-fits-all." }
+          ],
+          massage: [
+            { title: "Supporting Circulation", desc: "Structured massage to encourage smoother flow in tight or heavy areas." },
+            { title: "Releasing Muscle Stiffness", desc: "Easing tension across the neck, shoulders, back, and legs." },
+            { title: "Relaxation & Recovery", desc: "Helping restore a sense of lightness after fatigue." }
+          ],
+          balance: [
+            { title: "Yin & Yang Harmony", desc: "Well-being in TCM centers on balance between complementary forces." },
+            { title: "Smooth Flow of Qi & Blood", desc: "Stagnation contributes to discomfort; restoring flow is foundational." },
+            { title: "Whole-Person Perspective", desc: "Considering daily routine, sleep, nutrition, and physical state." }
+          ]
+        },
+        bookingKicker: "Appointments",
+        bookingTitle: "Fakher Booking System",
+        bookingDesc: "Submit your appointment request or coordinate directly using the registered contact number.",
+        lblName: "Full Name",
+        phName: "Enter your name",
+        lblClientPhone: "Your Phone Number",
+        lblService: "Requested Service",
+        lblDate: "Preferred Date",
+        lblNotes: "Notes or Physical Condition (Optional)",
+        phNotes: "Share any stiffness, fatigue, or details...",
+        submitBookingBtn: "Submit Appointment Request",
+        contactCardTitle: "Direct Contact with Fakher",
+        contactCardDesc: "Reach out directly to coordinate your appointment:",
+        phoneLabel: "Booking Contact Number (Iraq Code)",
+        callBtn: `Call Direct: ${CLINIC_PHONE}`,
+        copyPhoneBtn: `Copy Number ${CLINIC_PHONE}`,
+        copiedMsg: `Number ${CLINIC_PHONE} copied.`,
+        waBtn: "WhatsApp Message",
+        footerText: `Fakher — Traditional Chinese Medicine, Massage, Herbal Medicine & Acupuncture | Tel: ${CLINIC_PHONE}`,
+        confirmText: (name, service, date, phone) =>
+          `Appointment request prepared for "${name}" (${service}) on "${date}". Contact ${phone} to confirm your slot.`
+      },
+      tkm: {
+        dir: "rtl",
+        lang: "tkm",
+        seal: "فا",
+        brandName: "فاخر",
+        brandTagline: "گەلەنەک چين تیببی و قۆشومچا داوا",
+        navServices: "خىزمەتلەر",
+        navPrinciples: "ئۆتلەر و ئاساسلار",
+        navBooking: "نۆبەت ئالماق",
+        navCta: "نۆبەت ئال",
+        heroBadge: "گەلەنەک چين تیببی (TCM) باخىشى",
+        heroTitle: '<span>فاخر</span> بىلەن بەدەندە تەڭلىك و دۆۋران',
+        heroDesc: "فاخر مەرکەزىندە گەلەنەک چين تیببی ئاساسدىر؛ ماساژ داواسى، ماساژ ئارقالى دامار تىقانلىقلىرىنى يەڭىللەشتىرمەك، بادکەش و داوا ئۆتلەرى ئۆڭدە دۇرىر، ايگنە سانچماق دا قۆشومچا بۆلۆم کىمى سۇنۇلىر.",
+        heroPrimaryBtn: "نۆبەت ئىستەكى يۆبەر",
+        heroSecondaryBtn: "خىزمەتلەرنى کۆر",
+        stat1Title: "ماساژ و دامار يەڭىللىگى",
+        stat1Desc: "قان ئايلىنىشىنى قۆللەش و بۇلچۇڭ گەرىلىشىنى ئازايتماق",
+        stat2Title: "گەلەنەک داوا ئۆتلەرى",
+        stat2Desc: "کىشىنىڭ حالىغا لايىق ئۆت قارىشىملىرى",
+        stat3Title: "ئۆزەل ايگنە سانچماق",
+        stat3Desc: "ئەنەرژى تەڭلىگى ئۆچۆن قۆشومچا بۆلۆم",
+        heroCaption: "فاخردە يين-يانگ تەڭلىگى و چين تیببى سىموۆلى",
+        servicesKicker: "فاخر خىزمەتلەرى",
+        servicesTitle: "قول داواسى، داوا ئۆتلەرى و ايگنە سانچماق",
+        servicesDesc: "خىزمەتلەر چين تیببى ئاساسلارى بۆيىنچە تىزىلگەن بولۇپ، ايگنە سانچماق سوڭدا قۆشومچا بىر بۆلۆم کىمى يەر ئالىر.",
+        services: [
+          { title: "ماساژ داواسى و ماساژ بىلەن دامار تىقانلىقلىرىنى يەڭىللەشتىرمەك", desc: "قان دۆۋرانىنى ياخشىلاماق و تىقانلىقلىقلىرىنى ئازايتماق ئۆچۆن چين ماساژ ئۇسۇللارى." },
+          { title: "گەلەنەک چين داوا ئۆتلەرى بىلەن داوالاماق", desc: "ئىچكى تەڭلىك و بەدەن قۇۋۋەتلىگى ئۆچۆن داوا ئۆتلەرىنى ئىشلەتمەك." },
+          { title: "بادکەش و گەرىلىشنى ئاچماق", desc: "يەرلىك قان ئاقىمىنى قۆللەش و يۆرغۇنلۇقنى ئازايتماق." },
+          { title: "ايگنە سانچماق", desc: "ئەنەرژى ئاقىمىنى تەڭلەشتىرمەك ئۆچۆن قۆشومچا چين تیببى خىزمەتى." }
+        ],
+        tabsKicker: "بىلىك و ئۇسۇللار",
+        tabsTitle: "داوا ئۆتلەرى، ماساژ و چين تیببى ئاساسلارى",
+        tabsDesc: "تەپسىلاتلارنى کۆرمەك ئۆچۆن بىر سەکمنى تانلاڭ.",
+        tabHerbs: "داوا ئۆتلەرى",
+        tabMassage: "ماساژ و يەڭىللىك",
+        tabBalance: "يين و يانگ ئاساسلارى",
+        tabs: {
+          herbs: [
+            { title: "کۆکلەر و ئۆت جەۋھەرلەرى", desc: "بەدەننىڭ ئومۇمىي قۇۋۋەتلىگىنى قۆللەيدىغان ئۆتلەر." },
+            { title: "ئىسسىتقۇچ قارىشىملىار", desc: "سۇۋۇقلىقنى تەڭلەشتىرمەكکە ياردەم بەرەر." },
+            { title: "شەخسىي ماسلاشتۇرماق", desc: "ھەر کىشىنىڭ حالىغا کۆرە تانلاماق." }
+          ],
+          massage: [
+            { title: "قان دۆۋرانىنى ياخشىلاماق", desc: "تىقىلغان يەرلەردە قان ئاقىمىنى راۋانلاشتۇرماق." },
+            { title: "بۇلچۇڭ گەرىلىشىنى ئازايتماق", desc: "بۆيۇن، يەلکە، بىل و ئاياللاردا يەڭىللىك بەرەر." },
+            { title: "دەم ئالماق و تىکلىنمەك", desc: "يۆرغۇنلۇقتان کىيىن يەڭىللىك ھىسسى." }
+          ],
+          balance: [
+            { title: "يين و يانگ تەڭلىگى", desc: "چين تیببىندە ساغلاملىق قۆشومچا کۇچلەرنىڭ تەڭلىگىدىر." },
+            { title: "چى و قان ئاقىمى", desc: "تۇتۇلۇش ناراحەتلىك ياراتىر، ئاقىمنى ئاچماق مۇھىمدىر." },
+            { title: "ئومۇمىي باخىش", desc: "ياساۋ ئۇسۇلى، ئۇيقۇ و بەدەن حالىغا دىققەت." }
+          ]
+        },
+        bookingKicker: "نۆبەت و ئالاقە",
+        bookingTitle: "فاخر نۆبەت ئالماق سىستەمى",
+        bookingDesc: "بىلىکلەرىڭىزنى يازىڭ يا کۆرسەتىلگەن نۆمرە بىلەن ئالاقە قىلىڭ.",
+        lblName: "ئاد و فامىل",
+        phName: "ئادىڭىزنى يازىڭ",
+        lblClientPhone: "تەلەفۆن نۆمرەڭىز",
+        lblService: "ئىستەلگەن خىزمەت",
+        lblDate: "تەكلىپ قىلىنغان تارىخ",
+        lblNotes: "ئەسكەرتمەلەر يا بەدەن حالى (ئىختىيارى)",
+        phNotes: "گەرىلىش يا يۆرغۇنلۇق بولسا يازىڭ...",
+        submitBookingBtn: "نۆبەت ئىستەكىنى تىرکە",
+        contactCardTitle: "فاخر بىلەن تۇغرىدان-تۇغرى ئالاقە",
+        contactCardDesc: "نۆبەتنى بەلگىلەمەك ئۆچۆن بۇ نۆمرە بىلەن ئالاقە قىلىڭ:",
+        phoneLabel: "نۆبەت تەلەفۆن نۆمرەسى (عراق کۆدى)",
+        callBtn: `تۇغرىدان تەلەفۆن: ${CLINIC_PHONE}`,
+        copyPhoneBtn: `نۆمرەنى کۆچۆر ${CLINIC_PHONE}`,
+        copiedMsg: `نۆمرە ${CLINIC_PHONE} کۆچۆرۆلدى.`,
+        waBtn: "واتساپ مەساج",
+        footerText: `فاخر — گەلەنەک چين تیببى، ماساژ، داوا ئۆتلەرى و ايگنە سانچماق | تەل: ${CLINIC_PHONE}`,
+        confirmText: (name, service, date, phone) =>
+          `«${name}» ئۆچۆن «${service}» خىزمەتى بىلەن «${date}» تارىخىغا نۆبەت ئىستەكى تەيارلاندى. قەتئىيلەشتىرمەك ئۆچۆن ${phone} بىلەن ئالاقە قىلىڭ.`
+      },
+      tr: {
+        dir: "ltr",
+        lang: "tr",
+        seal: "FA",
+        brandName: "Fakher",
+        brandTagline: "Geleneksel Çin Tıbbı ve Tamamlayıcı Uygulamalar",
+        navServices: "Hizmetler",
+        navPrinciples: "Bitkiler ve İlkeler",
+        navBooking: "Randevu",
+        navCta: "Randevu Al",
+        heroBadge: "Geleneksel Çin Tıbbı (TCM) Yaklaşımı",
+        heroTitle: '<span>Fakher</span> ile Denge ve Akıcı Uyum',
+        heroDesc: "Fakher merkezinde ana yaklaşım Geleneksel Çin Tıbbı üzerinedir; terapötik masaj, masajla damar tıkanıklıklarının rahatlatılmasına destek, kupa ve şifalı bitkiler ön plandayken akupunktur da tamamlayıcı bir uzmanlık alanı olarak sunulur.",
+        heroPrimaryBtn: "Randevu Talebi Oluştur",
+        heroSecondaryBtn: "Hizmetleri İncele",
+        stat1Title: "Masaj ve Damar Rahatlatma",
+        stat1Desc: "Dolaşımı destekleme ve kas gerginliğini azaltma",
+        stat2Title: "Geleneksel Şifalı Bitkiler",
+        stat2Desc: "Kişisel yapıya uygun bitkisel formüller",
+        stat3Title: "Uzman Akupunktur",
+        stat3Desc: "Enerji dengesi için tamamlayıcı uygulama",
+        heroCaption: "Fakher'de Yin-Yang dengesi ve Çin tıbbı motifi",
+        servicesKicker: "Fakher Hizmetleri",
+        servicesTitle: "Manuel Uygulama, Şifalı Bitkiler ve Akupunktur",
+        servicesDesc: "Hizmetler Geleneksel Çin Tıbbı ilkelerine göre sıralanmıştır; akupunktur listenin sonunda tamamlayıcı bölüm olarak yer alır.",
+        services: [
+          { title: "Terapötik Masaj ve Masaj ile Damar Tıkanıklıklarının Rahatlatılması", desc: "Kan dolaşımını desteklemeye ve tutulma ile damar tıkanıklıklarını hafifletmeye yönelik Çin masajı teknikleri." },
+          { title: "Geleneksel Çin Şifalı Bitkileri ile Destek", desc: "İç dengeyi ve bedensel canlılığı destekleyen bitkisel karışımlar ve geleneksel uygulamalar." },
+          { title: "Kupa Uygulaması ve Gerginlik Giderme", desc: "Bölgesel kan akışını desteklemeye ve derin gerginliği azaltmaya yardımcı olur." },
+          { title: "Akupunktur", desc: "Enerji akışını düzenlemeye ve sinir sistemini yatıştırmaya destek olan tamamlayıcı uzmanlık alanı." }
+        ],
+        tabsKicker: "Yaklaşım ve Bilgiler",
+        tabsTitle: "Şifalı Bitkiler, Masaj ve Çin Tıbbı İlkeleri",
+        tabsDesc: "Detayları görmek için aşağıdaki sekmelerden birini seçin.",
+        tabHerbs: "Şifalı Bitkiler",
+        tabMassage: "Masaj ve Rahatlatma",
+        tabBalance: "Yin ve Yang İlkeleri",
+        tabs: {
+          herbs: [
+            { title: "Kökler ve Bitkisel Özler", desc: "Genel bedensel direnci destekleyen geleneksel bitkiler." },
+            { title: "Isıtıcı Formüller", desc: "Üşüme eğilimini dengelemeye ve zindeliğe destek olur." },
+            { title: "Kişiye Özel Seçim", desc: "Kişinin durumuna göre uyarlanan yaklaşımlar." }
+          ],
+          massage: [
+            { title: "Dolaşımın Desteklenmesi", desc: "Tutulma ve ağırlık hissedilen bölgelerde akışı rahatlatmaya yardımcı masaj." },
+            { title: "Kas Tutulmalarını Azaltma", desc: "Boyun, omuz, sırt ve bacaklardaki gerginliği gevşetme." },
+            { title: "Rahatlama ve Toparlanma", desc: "Yorgunluk sonrası hafiflik hissine katkı." }
+          ],
+          balance: [
+            { title: "Yin ve Yang Dengesi", desc: "Çin tıbbında sağlık, tamamlayıcı güçlerin uyumuna dayanır." },
+            { title: "Qi ve Kan Akışı", desc: "Durgunluk rahatsızlık yaratır; akışı açmak temel adımdır." },
+            { title: "Bütüncül Bakış", desc: "Yaşam biçimi, uyku, beslenme ve fiziksel durum birlikte değerlendirilir." }
+          ]
+        },
+        bookingKicker: "Randevu ve İletişim",
+        bookingTitle: "Fakher Randevu Sistemi",
+        bookingDesc: "Bilgilerinizi girerek randevu talebi oluşturun veya kayıtlı numara üzerinden doğrudan iletişime geçin.",
+        lblName: "Ad Soyad",
+        phName: "Adınızı girin",
+        lblClientPhone: "Telefon Numaranız",
+        lblService: "Talep Edilen Hizmet",
+        lblDate: "Tercih Edilen Tarih",
+        lblNotes: "Notlar veya Fiziksel Durum (İsteğe Bağlı)",
+        phNotes: "Tutulma, yorgunluk veya notlarınızı yazın...",
+        submitBookingBtn: "Randevu Talebini Gönder",
+        contactCardTitle: "Fakher ile Doğrudan İletişim",
+        contactCardDesc: "Randevu planlamak için aşağıdaki numaradan ulaşabilirsiniz:",
+        phoneLabel: "Randevu İletişim Numarası (Irak Kodu)",
+        callBtn: `Doğrudan Ara: ${CLINIC_PHONE}`,
+        copyPhoneBtn: `Numarayı Kopyala ${CLINIC_PHONE}`,
+        copiedMsg: `${CLINIC_PHONE} numarası kopyalandı.`,
+        waBtn: "WhatsApp Mesajı",
+        footerText: `Fakher — Geleneksel Çin Tıbbı, Masaj, Şifalı Bitkiler ve Akupunktur | Tel: ${CLINIC_PHONE}`,
+        confirmText: (name, service, date, phone) =>
+          `"${name}" için "${service}" hizmeti kapsamında "${date}" tarihli randevu talebi hazırlandı. Kesinleştirmek için ${phone} numarasıyla iletişime geçin.`
+      }
+    };
+
+    let currentLang = "fa";
+    let currentTab = "herbs";
+
+    function renderAll() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.fa;
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("brandSeal").textContent = t.seal;
+      document.getElementById("brandName").textContent = t.brandName;
+      document.getElementById("brandTagline").textContent = t.brandTagline;
+      document.getElementById("navServices").textContent = t.navServices;
+      document.getElementById("navPrinciples").textContent = t.navPrinciples;
+      document.getElementById("navBooking").textContent = t.navBooking;
+      document.getElementById("navCta").textContent = t.navCta;
+
+      document.getElementById("heroBadge").textContent = t.heroBadge;
+      document.getElementById("heroTitle").innerHTML = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("heroPrimaryBtn").textContent = t.heroPrimaryBtn;
+      document.getElementById("heroSecondaryBtn").textContent = t.heroSecondaryBtn;
+      document.getElementById("stat1Title").textContent = t.stat1Title;
+      document.getElementById("stat1Desc").textContent = t.stat1Desc;
+      document.getElementById("stat2Title").textContent = t.stat2Title;
+      document.getElementById("stat2Desc").textContent = t.stat2Desc;
+      document.getElementById("stat3Title").textContent = t.stat3Title;
+      document.getElementById("stat3Desc").textContent = t.stat3Desc;
+      document.getElementById("heroCaption").textContent = t.heroCaption;
+
+      document.getElementById("servicesKicker").textContent = t.servicesKicker;
+      document.getElementById("servicesTitle").textContent = t.servicesTitle;
+      document.getElementById("servicesDesc").textContent = t.servicesDesc;
+
+      const servicesGrid = document.getElementById("servicesGrid");
+      const serviceSelect = document.getElementById("serviceSelect");
+      const prevSelectedIndex = serviceSelect.selectedIndex;
+
+      servicesGrid.innerHTML = "";
+      serviceSelect.innerHTML = "";
+
+      t.services.forEach((srv, idx) => {
+        const isLast = idx === t.services.length - 1;
+        const card = document.createElement("article");
+        card.className = `service-card${isLast ? " is-last" : ""}`;
+        card.innerHTML = `
+          <div class="service-num">${idx + 1}</div>
+          <h3>${srv.title}</h3>
+          <p>${srv.desc}</p>
+        `;
+        servicesGrid.appendChild(card);
+
+        const opt = document.createElement("option");
+        opt.value = srv.title;
+        opt.textContent = srv.title;
+        serviceSelect.appendChild(opt);
+      });
+
+      if (prevSelectedIndex >= 0 && prevSelectedIndex < serviceSelect.options.length) {
+        serviceSelect.selectedIndex = prevSelectedIndex;
+      }
+
+      document.getElementById("tabsKicker").textContent = t.tabsKicker;
+      document.getElementById("tabsTitle").textContent = t.tabsTitle;
+      document.getElementById("tabsDesc").textContent = t.tabsDesc;
+      document.getElementById("tabHerbs").textContent = t.tabHerbs;
+      document.getElementById("tabMassage").textContent = t.tabMassage;
+      document.getElementById("tabBalance").textContent = t.tabBalance;
+
+      const panel = document.getElementById("detailPanel");
+      const items = t.tabs[currentTab] || t.tabs.herbs;
+      panel.innerHTML = `
+        <div class="detail-grid">
+          ${items.map((item) => `
+            <div class="detail-item">
+              <h4>${item.title}</h4>
+              <p>${item.desc}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      document.getElementById("bookingKicker").textContent = t.bookingKicker;
+      document.getElementById("bookingTitle").textContent = t.bookingTitle;
+      document.getElementById("bookingDesc").textContent = t.bookingDesc;
+      document.getElementById("lblName").textContent = t.lblName;
+      document.getElementById("fullName").placeholder = t.phName;
+      document.getElementById("lblClientPhone").textContent = t.lblClientPhone;
+      document.getElementById("lblService").textContent = t.lblService;
+      document.getElementById("lblDate").textContent = t.lblDate;
+      document.getElementById("lblNotes").textContent = t.lblNotes;
+      document.getElementById("notes").placeholder = t.phNotes;
+      document.getElementById("submitBookingBtn").textContent = t.submitBookingBtn;
+
+      document.getElementById("contactCardTitle").textContent = t.contactCardTitle;
+      document.getElementById("contactCardDesc").textContent = t.contactCardDesc;
+      document.getElementById("phoneLabel").textContent = t.phoneLabel;
+      document.getElementById("clinicPhoneDisplay").textContent = CLINIC_PHONE;
+      document.getElementById("callBtn").textContent = t.callBtn;
+      document.getElementById("callBtn").href = `tel:${CLINIC_PHONE}`;
+      document.getElementById("copyPhoneBtn").textContent = t.copyPhoneBtn;
+      document.getElementById("waBtn").textContent = t.waBtn;
+      document.getElementById("footerText").textContent = t.footerText;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+    }
+
+    document.getElementById("langBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".lang-btn");
+      if (!btn) return;
+      currentLang = btn.dataset.lang;
+      renderAll();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === currentTab);
+        });
+        renderAll();
+      });
+    });
+
+    document.getElementById("copyPhoneBtn").addEventListener("click", async () => {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.fa;
+      try {
+        await navigator.clipboard.writeText(CLINIC_PHONE);
+      } catch (_) {}
+      const btn = document.getElementById("copyPhoneBtn");
+      const prev = btn.textContent;
+      btn.textContent = t.copiedMsg;
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 2000);
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.fa;
+      const name = document.getElementById("fullName").value.trim();
+      const service = document.getElementById("serviceSelect").value;
+      const date = document.getElementById("preferredDate").value;
+      const box = document.getElementById("bookingConfirm");
+      box.style.display = "block";
+      box.textContent = t.confirmText(name, service, date, CLINIC_PHONE);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
